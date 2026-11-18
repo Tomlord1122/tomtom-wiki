@@ -2,6 +2,8 @@
 
 Catalog of all wiki pages. Updated on every ingest.
 
+Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-panel button labels are flex-centered. `Cmd+Shift+F` still searches only the workspace.
+
 ## Entities
 
 - [[cometline-project]] — Cometline: local-first AI companion desktop application.

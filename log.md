@@ -2,6 +2,9 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+- **2026-08-14**: Updated [[cometline-web-panel-and-wiki]] from the search-panel button CSS in `FileEditor.svelte`. Labels on `& .cm-panel.cm-search button` need inline-flex centering; `textAlign` alone lost to the browser button default. Did not edit `raw/`.
+- **2026-08-14**: Updated [[cometline-web-panel-and-wiki]] from a parent-turn code check. Wiki files share the CodeMirror editor, so `Cmd+F` searches the open file. `Cmd+Shift+F` still dispatches `cometline:workspace-content-search` and searches only the current workspace. Did not edit `raw/`.
+
 - **2026-11-08**: First Heptabase graph sync. Added raw [[2026-11-08-heptabase-knowledge-graph]] (731 cards, 16 whiteboards, 93 newest notes). Added [[grpc-service-contracts]], [[distributed-systems-course]], and [[heptabase-learning-focus]]. Linked the course CAP wording into [[system-design-interview]] without replacing the interview framing. No prior Heptabase snapshot remained to diff; the 2026-10-10 deletion had removed the old captures. Did not mutate Heptabase.
 
 - **2026-11-08**: Updated [[cometline-inbox-gateway]] from the remote-companion design. Discord is the same shape as a future iOS face. The live brain stays on the Mac. The `tomlord.io` Supabase project is the personal site and must not receive Cometline tables. `public.threads` still has RLS disabled. Did not edit `raw/`.

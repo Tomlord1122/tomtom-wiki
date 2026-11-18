@@ -8,6 +8,10 @@ The v0.2.76 desktop update turns Cometline's web panel from a simple content sur
 
 `FilePreview.svelte` and `FileEditor.svelte` provide in-app inspection and editing. Preview snippets can be inserted into chat context instead of copying whole files manually.
 
+Wiki files use the same CodeMirror editor as workspace files. `Cmd+F` searches the open file. `Cmd+Shift+F` does not: `WorkspaceContentSearch.svelte` listens for `cometline:workspace-content-search` and calls `searchWorkspaceContent` on the current workspace path only. Opening that shortcut from a wiki file still shows workspace matches.
+
+Search-panel button labels (`next`, `previous`, `all`, `replace`) are centered in `FileEditor.svelte` with `display: inline-flex`, `alignItems: center`, `justifyContent: center`, and `textAlign: center` on `& .cm-panel.cm-search button`. `textAlign` alone was not enough against the browser button default.
+
 ## Mentions
 
 The composer now supports workspace-aware file and directory mentions:
