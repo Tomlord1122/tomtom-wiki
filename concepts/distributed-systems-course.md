@@ -1,6 +1,8 @@
 # Distributed systems course
 
-The Database and Distributed System board is an MIT 6.824-style course, not an interview drill. The 2026-10-25 and 2026-11-05 notes start from "why leave one machine" and stop, so far, at RPC ambiguity and the Go concurrency the labs need. Later lectures (primary-backup, CRAQ, distributed transactions) are videos on the Course Material child board, not notes yet.
+The Database and Distributed System board is an MIT 6.824-style course, not an interview drill. The 2026-10-25 notes start from "why leave one machine" and stop, on that board, at RPC ambiguity and the Go concurrency the labs need. A 2026-11-09 Lesson 3 note closes that topic. It does not start primary-backup, CRAQ, or distributed transactions. Those are still videos on the Course Material child board.
+
+A separate data-systems track started on 2026-11-09 from DDIA chapter 1. Those notes are unplaced. They are compiled on [[data-intensive-applications]], not here.
 
 ## Why a second machine creates a new problem
 
@@ -34,9 +36,22 @@ These notes are the course's view of goroutines, not the runtime anatomy on [[go
 - Do not start an RPC while holding the lock. Two servers can each wait for the other and never release. That is the Raft taboo in the notes.
 - `sync.Cond`: the waiter does lock, `for !condition { Wait() }`, work, unlock. `for`, not `if`, because the condition can change between wakeup and reacquiring the lock. `Wait` unlocks and sleeps as one step, then must win the mutex again before it returns.
 
-## Course map, as of this snapshot
+## Lesson 3 closes the RPC topic
 
-Edited notes: introduction and why distribute, replication's hidden cost, CAP, RPC delivery, Lesson 1, Lesson 2 (goroutines through condition variables). Two-line stubs only: Go and goroutines, mutex and channel, deadlock, the next-token machine, how pretraining works. Those stubs are not yet a claim this wiki should repeat.
+The 2026-11-09 Lesson 3 note restates the earlier RPC card and adds the delivery names the first pass left implicit:
+
+- At-least-once retries until an ack. Safe only when the operation is idempotent (`Set`, a deterministic MapReduce task). `Increment` and a balance transfer are not.
+- At-most-once needs a client id, a rising XID, and a server table of the last result. A duplicate XID returns the cached result and does not run again. That table must survive a crash, or the restart forgets who already ran.
+- Exactly-once is not available on an arbitrary network (Two Generals). Raft and Kafka get an effective version by keeping the duplicate table in replicated consensus state.
+- Go `net/rpc` is best-effort. It does not retry or dedupe. The lab has to add that.
+
+A second Lesson 1 note, created 2026-11-14, is a Q&A recap of the 2026-10-25 card. It does not change the "why distribute" chain above.
+
+## Course map, as of 2026-11-18
+
+Edited notes on this board: introduction and why distribute, replication's hidden cost, CAP, RPC delivery, Lesson 1, Lesson 2, Lesson 3, and a Lesson 1 Q&A recap. The Go and goroutines, mutex and channel, and deadlock cards were pagination stubs in the 2026-11-08 snapshot. Re-reading them did not change the lab section above. Two-line stubs only: the next-token machine, how pretraining works. Those stubs are not yet a claim this wiki should repeat.
+
+Color markup added on 2026-11-09 to the older RPC, race, CAP, and replication cards is emphasis, not a new conclusion. One gloss on the replication heading says the loop is how you derive the hard part from the requirement. That matches the chain above.
 
 ## Tension with the interview page
 
@@ -52,3 +67,4 @@ The course card title says that in modern systems P is required, so the real cho
 ## References
 
 - [[2026-11-08-heptabase-knowledge-graph]] — Lesson 1, Lesson 2, "Why Distribute at All", "Replication's Hidden Cost", "RPC Delivery Semantics", and the CAP card, edited 2026-10-25 to 2026-11-06.
+- [[2026-11-18-heptabase-knowledge-graph]] — Lesson 3 note and the Lesson 1 Q&A recap. Older cards were re-read only to confirm they did not change the claims.

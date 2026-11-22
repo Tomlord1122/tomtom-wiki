@@ -91,6 +91,8 @@ Inconsistency is replication delay: the New York write has not yet reached Londo
 
 The 2026-10-25 course notes say the same partition fact more sharply: on a real network P is required, so the live choice is C versus A, not "pick any two." They also name the loop that creates the tax: shard for size, then faults become normal, then replication for survival, then replicas disagree. That course track lives on [[distributed-systems-course]]. It does not replace this interview framing.
 
+The 2026-11-14 DDIA notes on [[data-intensive-applications]] use a sharper fault-versus-failure split than the availability row above. A fault is one component leaving its spec. A failure is the service stopping for the user. That does not contradict the funnel. The fan-out section below already matches those notes: push is cheap to read and explodes on a celebrity write; pull is the reverse; the hybrid is the mixed-graph answer. No second fan-out page.
+
 ## Fan-out, celebrities, and payments
 
 **Fan-out on write (push)** precomputes each follower's inbox. Reads are cheap; a celebrity write explodes. **Fan-in on read (pull)** stores one canonical post and assembles timelines at read time. Writes are cheap; reads pay. The hybrid is the interview answer for mixed graphs: push for ordinary users, pull for celebrities, and a For-You / recommendation path that is neither inbox.
@@ -103,6 +105,7 @@ Stripe-style payments are a different deep dive: a **Payment Intent** state mach
 - [[durable-execution-temporal]]: exactly-once as history plus idempotent activities, not as a broker myth.
 - [[go-memory-model]]: parallel language-internals track, not interview process.
 - [[distributed-systems-course]]: the course version of CAP, replication cost, and RPC ambiguity.
+- [[data-intensive-applications]]: DDIA chapter 1 definitions this funnel sits on. Fault versus failure, and the same fan-out hybrid.
 - [[grpc-service-contracts]]: HTTP/2 contracts and why an L4 balancer sticks a gRPC client to one pod.
 
 ## References

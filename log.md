@@ -2,6 +2,32 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-11-22] query | Heptabase knowledge graph, no material change
+
+Compared the live library with [[2026-11-18-heptabase-knowledge-graph]]. CLI 0.11.0. Read-only on Heptabase. Wiki was 2.6M before and after. No compaction. No older snapshot was edited. No new snapshot was written.
+
+Library is 772 cards (348 notes, 289 journals, 64 PDFs, 51 videos, 20 highlight cards). The prior snapshot was 752 and did not count highlights. The 20 new objects are book highlights from 2026-11-19 and 2026-11-22, not study notes. No note, PDF, journal, or video was created or edited on or after 2026-11-18. All 16 whiteboards keep the same card counts and membership. The `orphan` tag now reports 0 cards; it had 7 method notes on 2026-11-18. That is organization, not a new claim.
+
+AI Tutor lists a Lesson 4, GFS Foundations, and a second data-systems lesson. Lesson 4's only artifact is Design Goals and Assumptions (`5e4c9a75-b099-443e-8530-71e61da7e76b`), already captured on 2026-11-18 and last edited 2026-11-09. The second data-systems lesson has a plan and no note cards. No compiled page was rewritten.
+
+## [2026-11-19] ingest | Heptabase sync stopped
+
+CLI 0.11.0 is inside the skill range, and `heptabase start` returned ready. Every knowledge-base read then failed with `Internal server error`: `space-instructions read`, `whiteboard list`, `tag list`, and `card list`. Retried after start and after a 20 second wait. Same error.
+
+No snapshot was written. No compiled page was rewritten. No older raw snapshot was edited. No Heptabase card was mutated. Wiki size at the stop: 2.6MB. Compaction did not run. Prior snapshot remains [[2026-11-18-heptabase-knowledge-graph]].
+
+## [2026-11-18] ingest | Heptabase knowledge graph delta
+
+Compared the live library with [[2026-11-08-heptabase-knowledge-graph]]. CLI 0.11.0. Read-only on Heptabase. Wiki was 2.4M before writing, so no compaction. The older snapshot was not edited.
+
+Library moved from 731 cards to 752 (348 notes, 289 journals, 64 PDFs, 51 videos). Same 16 whiteboards. `orphan` tag went from 0 to 7, all method notes already captured.
+
+Wrote [[2026-11-18-heptabase-knowledge-graph]] with topology plus 10 notes whose text was not in the prior snapshot. Did not copy notes that only gained color markup.
+
+Extended [[distributed-systems-course]] with Lesson 3 delivery names. Added [[data-intensive-applications]], [[local-first-software]] (designed, not studied), and [[post-hire-allocation]]. Updated [[heptabase-learning-focus]] and a cross-link on [[system-design-interview]]. No contradiction found. Fan-out and CAP wording agree; DDIA adds fault-versus-failure, which the interview page did not have.
+
+Journals and PDF bodies were not read. Backend Engineer parent membership (22 older OS notes) was recorded as a correction, not re-read.
+
 - **2026-08-14**: Updated [[cometline-web-panel-and-wiki]] from the search-panel button CSS in `FileEditor.svelte`. Labels on `& .cm-panel.cm-search button` need inline-flex centering; `textAlign` alone lost to the browser button default. Did not edit `raw/`.
 - **2026-08-14**: Updated [[cometline-web-panel-and-wiki]] from a parent-turn code check. Wiki files share the CodeMirror editor, so `Cmd+F` searches the open file. `Cmd+Shift+F` still dispatches `cometline:workspace-content-search` and searches only the current workspace. Did not edit `raw/`.
 

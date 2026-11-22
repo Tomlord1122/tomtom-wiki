@@ -40,6 +40,16 @@ Neither file lives in settings JSON.
 
 At runtime connect, tokens are auto-refreshed using stored client info — no browser needed. Only if refresh fails is the user nudged to re-run Connect.
 
+## Reconnect after sleep
+
+A fleet that is all `status=error`, `tools=0`, `error_code=protocol` ("The MCP server could not complete the connection"), including a no-auth server, is not a dropped OAuth grant. `signed_in` only means an access-token file exists. `CodeProtocol` is the classifier fallback in `internal/mcp/errors.go` when the error is not unauthorized and not a recognized handshake timeout.
+
+`Manager.Start` connects each enabled server once, on its own budget. A failed first handshake stays in error. Automatic retry lives only in `monitorConnection` → `autoReconnect` (`internal/mcp/manager_reconnect.go`): it runs after a session that was already connected dies (`session.Wait()`), then tries 2s, 8s, and 30s. `skipAutoReconnect` skips command-not-found, bad URL, needs-auth, unauthorized, and auth-expired. It does not skip `protocol` or timeout. After those three attempts the status stays Error until a manual reconnect.
+
+Closing the laptop or leaving it overnight matches that path. The Go process stays up and still treats the sessions as live. On wake the transports are dead; the monitor notices, the three short retries often land while the network is still coming up, and the fleet is left on `protocol`. There is no Electron `powerMonitor` resume hook and no network-online hook that would start another round. The renderer health poll only checks `/api/v1/health`; it does not reconnect MCP.
+
+The agent `reconnect_mcp_server` tool is the wrong recovery. It is a manual probe, and it must not start the browser OAuth flow. A wake recovery belongs in the app: on system resume, reconnect only servers already in a transient error (`protocol`, handshake timeout, transport timeout), one attempt each, staggered, and skip permanent codes. A healthy grant is not rotated by that reconnect; do not POST `grant_type=refresh_token` to prove it.
+
 ## Management API
 
 - `GET /api/v1/mcp/servers` — list configured servers

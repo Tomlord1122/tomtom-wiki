@@ -21,7 +21,9 @@ Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-pan
 - [[https-tls-web-security]] — HTTPS security model: certificates, CA trust, hybrid crypto, and TLS handshakes.
 - [[http2-multiplexing]] — HTTP/1.1 bottlenecks and HTTP/2 binary framing, multiplexing, and HPACK.
 - [[grpc-service-contracts]] — gRPC versus REST on transport, `.proto` contracts, and streaming. L4 balancers stick a long-lived HTTP/2 connection to one pod; L7 splits streams.
-- [[distributed-systems-course]] — MIT 6.824-style course: why distribute, replication's consistency tax, CAP as C-versus-A under partition, RPC timeout ambiguity, and Go lab concurrency.
+- [[distributed-systems-course]] — MIT 6.824-style course: why distribute, replication's consistency tax, CAP as C-versus-A under partition, RPC timeout ambiguity, Go lab concurrency, and Lesson 3 delivery names.
+- [[data-intensive-applications]] — DDIA chapter 1: data-bound vs compute-bound, five storage blocks, glue hazards, fault vs failure, load shape, and percentiles.
+- [[local-first-software]] — A designed elective, not yet studied: seven ideals and a CRDT paper order. Not the Cometline product label.
 - [[container-and-kubernetes-foundations]] — Container & Network Foundation board: process isolation, image layers, control loop, Deployment contract, Service/Ingress, ConfigMap/Secret/RBAC.
 - [[kubernetes-networking]] — Flat Pod networks, CoreDNS, Ingress/TLS, NetworkPolicy, EKS ALB/External DNS path, and request tracing.
 - [[helm-kubernetes-package-manager]] — Charts, Values, Releases, template structure, Helmfile delivery controls, dual pipeline, and safe operations.
@@ -82,11 +84,12 @@ Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-pan
 - [[opportunity-cost]] — 機會成本：選擇的代價是你放棄了什麼。
 - [[insurance-priority]] — 保險優先順序：醫療實支 > 失能/長照 > 重大傷病 > 意外 > 壽險。
 - [[income-growth]] — 增加收入：原始財富、餘裕、中產陷阱與收入增長策略。
+- [[post-hire-allocation]] — 入職後新存款草稿：40% 美股、40% 台股、20% 現金。60 萬不動。IB 滿 10 萬再匯。
 - [[vehicle-insurance]] — 汽機車保險與投保時機。
 
 ## Syntheses
 
-- [[heptabase-learning-focus]] — Where Heptabase study actually is: distributed-systems course, AWS Terraform platform, and gRPC. Quiet boards are listed so they are not treated as current work.
+- [[heptabase-learning-focus]] — Where Heptabase study actually is as of 2026-11-18: DDIA chapter 1, the distributed-systems course through Lesson 3, and a designed-only local-first elective. Terraform is quiet.
 - [[cometline-current-platform-state]] — Current platform snapshot: one turn-review child at a time. Wiki review uses ten user turns; skill review uses ten tool-calling iterations. Query-wiki and the weekly skill curator remain.
 
 - [[2026-ai-engineering-systems]] — Cross-topic synthesis: AI capability depends on the surrounding system.
@@ -95,6 +98,7 @@ Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-pan
 
 ## Sources
 
+- [[2026-11-18-heptabase-knowledge-graph]] — Delta snapshot: 752 cards, same 16 boards, plus text only for notes new since 2026-11-08.
 - [[2026-11-08-heptabase-knowledge-graph]] — First Heptabase graph snapshot: 731 cards, 16 whiteboards, and the text of the 93 newest notes.
 - [[2026-04-02-reasoning-language-models-blueprint.html]] — arXiv, *Reasoning Language Models: A Blueprint*.
 - [[2026-04-02-dora-state-ai-assisted-software-development.html]] — DORA, *State of AI-assisted Software Development 2025*.
