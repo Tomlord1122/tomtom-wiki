@@ -2,6 +2,20 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-08-14] ingest | TSMC grade 31 pay shape and employee purchase
+
+Captured [[2026-08-14-tsmc-espp-15-match]] from the 2022-05-10 Liberty Times board-approval report, and [[2026-08-14-tsmc-salary-job-grade]] from a 2025-06-30 second-hand writeup. Levels.fyi grade-31 pages returned HTTP 403 and were not captured. August 2026 bonus headlines were not fetched.
+
+Updated [[post-hire-allocation]]. The 2022 page confirms the November draft's public figures: monthly ceiling 20% or 15% of salary, employee 85% of the purchase, company 15%. On a stated 65,800 TWD pre-tax month, 10% self-contribution is 6,580 and the 15/85 add-on is about 1,160. The grade-31 page is not a company schedule: total about 2.0–2.5 million, base about 60,000, year-end two months of base, half the quarterly bonus delayed to the next July, new hires usually out for three months. Twelve times 65,800 is 789,600 before tax, so the published total is mostly bonus. Did not replace the 40/40/20 draft with a new monthly table. [[portfolio-concentration]] already covers salary-plus-index overlap; no new page.
+
+## [2026-11-22] query | Heptabase knowledge graph, still no material change
+
+Compared the live library again with [[2026-11-18-heptabase-knowledge-graph]]. CLI 0.12.0, inside the skill range. Read-only on Heptabase. Wiki was 2.8M before and after. No compaction. No older snapshot was edited. No new snapshot was written. No compiled page was rewritten.
+
+Library is still 772 cards (348 notes, 289 journals, 64 PDFs, 51 videos, 20 highlight cards). The 20 objects created or edited on or after 2026-11-18 are the same book highlights from 2026-11-19 and 2026-11-22. No note, PDF, journal, or video was created or edited on or after 2026-11-18. All 16 whiteboards keep the same card counts. The `orphan` tag still reports 0 cards. That remains organization, not a new claim.
+
+AI Tutor is unchanged. Distributed Systems Lesson 4 still has one artifact, Design Goals and Assumptions (`5e4c9a75-b099-443e-8530-71e61da7e76b`), last edited 2026-11-09. Data Systems Lesson 2 still has a plan and no note cards. From LLMs to Agents still stops at How Pretraining Works, last edited 2026-11-05. No contradiction with the compiled pages.
+
 ## [2026-11-22] query | Heptabase knowledge graph, no material change
 
 Compared the live library with [[2026-11-18-heptabase-knowledge-graph]]. CLI 0.11.0. Read-only on Heptabase. Wiki was 2.6M before and after. No compaction. No older snapshot was edited. No new snapshot was written.

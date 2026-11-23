@@ -2,7 +2,7 @@
 
 Catalog of all wiki pages. Updated on every ingest.
 
-Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-panel button labels are flex-centered. `Cmd+Shift+F` still searches only the workspace.
+Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-panel button labels are flex-centered. `Cmd+Shift+F` still searches only the workspace. Same day: grade-31 pay shape and the 2022 employee-purchase 85/15 split were added to [[post-hire-allocation]].
 
 ## Entities
 
@@ -84,7 +84,7 @@ Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-pan
 - [[opportunity-cost]] — 機會成本：選擇的代價是你放棄了什麼。
 - [[insurance-priority]] — 保險優先順序：醫療實支 > 失能/長照 > 重大傷病 > 意外 > 壽險。
 - [[income-growth]] — 增加收入：原始財富、餘裕、中產陷阱與收入增長策略。
-- [[post-hire-allocation]] — 入職後新存款草稿：40% 美股、40% 台股、20% 現金。60 萬不動。IB 滿 10 萬再匯。
+- [[post-hire-allocation]] — 入職後新存款草稿：40% 美股、40% 台股、20% 現金。60 萬不動。IB 滿 10 萬再匯。2022 購股是自提 85%、公司 15%，月薪上限 20% 或 15%。職等 31 的 200–250 萬是二手區間，不是第一年入帳。
 - [[vehicle-insurance]] — 汽機車保險與投保時機。
 
 ## Syntheses
@@ -98,6 +98,8 @@ Last reviewed: 2026-08-14. Wiki `Cmd+F` is in-file CodeMirror search; search-pan
 
 ## Sources
 
+- [[2026-08-14-tsmc-espp-15-match]] — 2022-05-10 Liberty Times: employee purchase ceiling 20% or 15% of monthly salary, employee 85%, company 15%.
+- [[2026-08-14-tsmc-salary-job-grade]] — 2025-06-30 second-hand grade-31 ranges and the half-delayed quarterly bonus. Not a company schedule. Fetch truncated.
 - [[2026-11-18-heptabase-knowledge-graph]] — Delta snapshot: 752 cards, same 16 boards, plus text only for notes new since 2026-11-08.
 - [[2026-11-08-heptabase-knowledge-graph]] — First Heptabase graph snapshot: 731 cards, 16 whiteboards, and the text of the 93 newest notes.
 - [[2026-04-02-reasoning-language-models-blueprint.html]] — arXiv, *Reasoning Language Models: A Blueprint*.
