@@ -47,9 +47,28 @@ The 2026-11-09 Lesson 3 note restates the earlier RPC card and adds the delivery
 
 A second Lesson 1 note, created 2026-11-14, is a Q&A recap of the 2026-10-25 card. It does not change the "why distribute" chain above.
 
-## Course map, as of 2026-11-18
+## GFS Lesson 4 is open
 
-Edited notes on this board: introduction and why distribute, replication's hidden cost, CAP, RPC delivery, Lesson 1, Lesson 2, Lesson 3, and a Lesson 1 Q&A recap. The Go and goroutines, mutex and channel, and deadlock cards were pagination stubs in the 2026-11-08 snapshot. Re-reading them did not change the lab section above. Two-line stubs only: the next-token machine, how pretraining works. Those stubs are not yet a claim this wiki should repeat.
+Lesson 4, GFS Foundations, started on 2026-11-09 and is not ended. As of 2026-11-29, two parts have notes.
+
+Design Goals and Assumptions (`5e4c9a75-b099-443e-8530-71e61da7e76b`) was already stored in the 2026-11-18 snapshot. The change list there called it a DDIA note. The stored text is GFS, and the live card is the Lesson 4 artifact. A 2026-11-23 edit added yellow markup and one Chinese gloss on the 2003-crisis heading. The claims did not change:
+
+- The workload is huge files, mostly appends, in one data center. Throughput matters more than latency.
+- Component failure is normal. The system monitors, detects, and re-replicates instead of buying a machine that never dies.
+- POSIX "every write is immediately visible" was the constraint they dropped. Applications check records themselves.
+
+Master and Chunkservers (`b8ed1386-d11a-42a7-9271-34fbc1bdefc4`, created 2026-11-23) is in progress. The new claim is the split, not a second consistency model:
+
+- One master keeps names and locations. Chunkservers keep the bytes. Clients talk to the master for control, then read and write the chunkservers directly.
+- A chunk is 64 MB, identified by a handle, and stored as an ordinary Linux file. The large size is why one master can stay in memory and why clients can cache the lookup.
+- Default replication is three copies, placed with rack awareness. The trade-off is a hot chunk when a small file is popular.
+- Clients do not cache file bytes. Chunkservers use the Linux page cache. The note says this is because GFS workloads stream large files, so a client cache would not hit.
+
+Master state, the operation log, and the read path are still unstarted. Do not fill those in from the paper title. Primary-backup, CRAQ, and distributed transactions are still later videos, not notes.
+
+## Course map, as of 2026-11-29
+
+Edited notes on this board: introduction and why distribute, replication's hidden cost, CAP, RPC delivery, Lesson 1, Lesson 2, Lesson 3, and a Lesson 1 Q&A recap. The Go and goroutines, mutex and channel, and deadlock cards were pagination stubs in the 2026-11-08 snapshot. Re-reading them did not change the lab section above. The two-line next-token and pretraining stubs named here in November are not this course. The AI researcher course now has real notes for that topic on [[llm-as-next-token-predictor]].
 
 Color markup added on 2026-11-09 to the older RPC, race, CAP, and replication cards is emphasis, not a new conclusion. One gloss on the replication heading says the loop is how you derive the hard part from the requirement. That matches the chain above.
 
@@ -67,4 +86,5 @@ The course card title says that in modern systems P is required, so the real cho
 ## References
 
 - [[2026-11-08-heptabase-knowledge-graph]] — Lesson 1, Lesson 2, "Why Distribute at All", "Replication's Hidden Cost", "RPC Delivery Semantics", and the CAP card, edited 2026-10-25 to 2026-11-06.
-- [[2026-11-18-heptabase-knowledge-graph]] — Lesson 3 note and the Lesson 1 Q&A recap. Older cards were re-read only to confirm they did not change the claims.
+- [[2026-11-18-heptabase-knowledge-graph]] — Lesson 3 note, the Lesson 1 Q&A recap, and the full text of Design Goals and Assumptions. The change list mislabeled that card as DDIA. The stored text is GFS.
+- [[2026-11-29-heptabase-knowledge-graph]] — Master and Chunkservers. Design Goals was re-read and not copied again.

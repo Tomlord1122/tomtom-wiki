@@ -1,9 +1,10 @@
 ---
 title: Data-intensive applications
 tags: [concept, ddia, data-systems]
-updated: 2026-11-18
+updated: 2026-11-29
 sources:
   - raw/2026-11-18-heptabase-knowledge-graph.md
+  - raw/2026-11-29-heptabase-knowledge-graph.md
 ---
 
 # Data-intensive applications
@@ -66,7 +67,11 @@ Reliability and scalability are not enough if the next engineer cannot change th
 
 ## What is not studied yet
 
-The Course Material board now also holds Database Internals, Brewer's CAP paper, and the Google File System paper. No note walks those. A local-first elective is designed on [[local-first-software]] and is not this track.
+Data Systems Deep Dive Lesson 2, Maintainability and DBMS Design, still has a plan and no note cards as of 2026-11-29. Do not treat the lesson title as a finished reading of row versus column storage.
+
+The 2026-11-18 change list grouped Design Goals and Assumptions with these DDIA notes. That label was wrong. The stored text, and the live card, are the GFS lesson on [[distributed-systems-course]]. Reliability and Faults, Describing Load, and Performance and Scaling were not edited after 2026-11-18 and were not re-read. Their DDIA claims on this page still come from the 2026-11-18 snapshot.
+
+The Course Material board still holds Database Internals, Brewer's CAP paper, and the Google File System paper. GFS now has study notes, but they belong to the distributed-systems course, not to this chapter. A local-first elective is designed on [[local-first-software]] and is not this track.
 
 ## Related pages
 
@@ -77,4 +82,5 @@ The Course Material board now also holds Database Internals, Brewer's CAP paper,
 
 ## References
 
-- [[2026-11-18-heptabase-knowledge-graph]] — Data-Intensive Applications, Design Goals and Assumptions, Reliability and Faults, Describing Load, Performance and Scaling, and the data-systems Course Roadmap. PDFs were not read.
+- [[2026-11-18-heptabase-knowledge-graph]] — Data-Intensive Applications, Reliability and Faults, Describing Load, Performance and Scaling, and the data-systems Course Roadmap. Design Goals and Assumptions is stored there too, but it is the GFS note, not a DDIA note.
+- [[2026-11-29-heptabase-knowledge-graph]] — Confirms Lesson 2 still has no artifact cards. No new DDIA note text.

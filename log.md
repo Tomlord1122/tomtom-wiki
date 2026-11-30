@@ -2,6 +2,18 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-11-29] ingest | Heptabase knowledge graph
+
+CLI 0.13.0, inside the skill range. Read-only on Heptabase. Wiki was 2.8M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
+
+Live library: 857 cards (406 notes, 296 journals, 64 PDFs, 51 videos, 40 highlights) and 18 whiteboards. Prior snapshot: 752 cards and 16 boards. Wrote [[2026-11-29-heptabase-knowledge-graph]] with topology plus 63 notes that were new since 2026-11-18. Design Goals and Assumptions was re-read. The diff is yellow markup and one Chinese gloss, so its text was not copied again.
+
+Extended [[distributed-systems-course]] with GFS master and chunkservers. Added [[llm-as-next-token-predictor]] and [[china-taiwan-timeline]]. Updated [[heptabase-learning-focus]], [[data-intensive-applications]], and cross-links on [[reasoning-language-models]] and [[agentic-reasoning]].
+
+Contradiction, not a silent overwrite: the 2026-11-18 change list calls Design Goals and Assumptions a DDIA chapter 1 note. The text stored in that snapshot, and the live card, are the GFS Lesson 4 artifact. The older file was left as captured. The compiled pages now say to trust the stored text, not that label.
+
+A new pstack versus Grill Me board has five note instances, all trashed. `object read` returned card not found. Titles only. No comparison was invented.
+
 ## [2026-08-14] ingest | TSMC grade 31 pay shape and employee purchase
 
 Captured [[2026-08-14-tsmc-espp-15-match]] from the 2022-05-10 Liberty Times board-approval report, and [[2026-08-14-tsmc-salary-job-grade]] from a 2025-06-30 second-hand writeup. Levels.fyi grade-31 pages returned HTTP 403 and were not captured. August 2026 bonus headlines were not fetched.

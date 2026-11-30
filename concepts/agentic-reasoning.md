@@ -8,6 +8,8 @@ For a personal AI companion or coding agent, the practical questions are what ac
 
 [[hermes-agent-memory]] is one concrete self-evolving design: a char-capped frozen snapshot for facts, skills for procedures, and FTS session search for everything else. The review that writes those stores is a counter-gated background fork, not a fine-tune.
 
+The 2026-11-25 AI researcher roadmap names tool loops and RAG as later topics. Those notes are not written yet. Do not treat this survey page as what Tom has studied. The studied starting point is [[llm-as-next-token-predictor]].
+
 ## References
 - [[2026-07-16-agentic-reasoning-for-llms.html]]
 - [[hermes-agent-memory]]

@@ -1,49 +1,56 @@
 # Heptabase learning focus
 
-Where study actually moved, as of the 2026-11-18 graph snapshot. Heptabase stays the visual source. This page is the short map so a later chat does not treat every old board as current work.
+Where study actually moved, as of the 2026-11-29 graph snapshot. Heptabase stays the visual source. This page is the short map so a later chat does not treat every old board as current work.
 
 ## Current understanding
 
-Present focus is the data-systems chapter and the distributed-systems course, not Terraform. Established foundations are why a second machine creates a consistency tax, RPC timeout ambiguity, and the Go lab idioms. Active questions are the rest of DDIA after chapter 1, and whether the local-first elective is actually started or only designed. The next logical connection is from DDIA replication lag and last-write-wins into that elective, not a new infrastructure page.
+Present focus is three tracks: GFS inside the distributed-systems course, the first two lessons of an AI researcher course, and a new China-Taiwan timeline. DDIA chapter 1 is still the data-systems foundation, but it did not grow. Terraform is still quiet. The local-first elective is still a design, not a reading.
 
 ## Current focus
 
-1. **Data-intensive applications** from DDIA chapter 1. Unplaced notes, written 2026-11-09 to 2026-11-14. Compiled on [[data-intensive-applications]]. The DDIA PDF is on Course Material and was not read.
-2. **Distributed systems course** under Courses / Database and Distributed System. A Lesson 3 note on 2026-11-09 closes the RPC topic. Compiled on [[distributed-systems-course]]. Primary-backup, CRAQ, and distributed transactions are still videos, not notes.
-3. **Local-first elective, designed only.** A course brief and seven CRDT papers landed on Course Material on 2026-11-10. Compiled as a target on [[local-first-software]]. The papers were not read. Do not treat this as studied.
-4. **AWS platform with Terraform** is quiet since 2026-10-29. The wiki already has [[terraform-infrastructure-as-code]], [[aws-vpc-subnet-design]], and [[eks-platform-engineering]]. This sync found no contradicting note.
-5. **Go services and gRPC** on go-backend did not move. [[grpc-service-contracts]] still holds that pass.
+1. **GFS, Lesson 4, in progress.** Distributed Systems Mastery. Design Goals was already stored on 2026-11-18 and only gained markup. Master and Chunkservers is the new note. Compiled on [[distributed-systems-course]]. Master state and the read path are not started.
+2. **What an LLM predicts.** Become an AI Researcher, Lesson 1 ended on 2026-11-25. Lesson 2 has only Neurons, Layers, Weights. Compiled on [[llm-as-next-token-predictor]]. The learning-order card is a plan. Do not treat later steps as studied.
+3. **China and Taiwan, 1840 to about 2024.** A new board of ten periods in three rows, plus short Q&A cards. Compiled on [[china-taiwan-timeline]]. The guide says the cards were not checked source by source.
+4. **DDIA chapter 1 is unchanged.** Compiled on [[data-intensive-applications]]. Lesson 2 still has a plan and no notes. The 2026-11-18 change list wrongly called the GFS Design Goals card a DDIA note. The stored text was already GFS.
+5. **Local-first elective, still designed only.** [[local-first-software]]. No new note.
+6. **Terraform, VPC, Helm, and go-backend did not move.** No contradicting note.
 
 ## How Tom wants to learn
 
 The Life board and a few unplaced cards record a method, not a subject. Prefer a hard primary source over a pile of secondary summaries. Parse the PDF into a form the model must actually read, instead of trusting a retrieval pass to pick "relevant" chunks. Put the pieces on a whiteboard, then split a long note into one idea per card once the pile is big enough. Pick material that is difficult but still reachable with a tutor. English in the notes should stay clear, and the tutor should ask questions rather than finish the thinking.
 
-That method is why the course notes are worth more than the two-line stubs. A stub titled "The Next-Token Machine" is a bookmark, not an understanding yet. The 2026-11-10 local-first note follows the same method: it names primary papers and says not to reteach Raft. It is a plan, not a finished reading.
+Space Instructions, edited 2026-11-25, say the same thing and add a language rule: chat in Traditional Chinese, write created cards in B2 English, except the China-Taiwan board, which stays in Traditional Chinese. Five Heptabase skill cards from the same day (course preference, review my note, split long note, connect concepts, learning status) are tutor instructions, not a new subject.
 
-A Life-board draft, [[post-hire-allocation]], says how to split new pay after starting a job. It does not revise the letf.com.tw pages.
+The 2026-11-10 local-first note follows that method: it names primary papers and says not to reteach Raft. It is a plan, not a finished reading.
+
+A Life-board draft, [[post-hire-allocation]], says how to split new pay after starting a job. It does not revise the letf.com.tw pages. New book highlights on bonds, index funds, and spending less than you earn do not replace that draft.
 
 ## What is quiet
 
-- AI Researcher / Learn AI Material is a pile of PDFs and videos, last board edit 2026-10-31. Not current study.
-- Work has two Trend Micro notes. They were touched on 2026-11-09 with color markup only. Still job context, not a learning concept.
+- Learn AI Material is still a pile of PDFs and videos. Four videos and one PDF were touched. Bodies were not read.
+- Work has not moved since 2026-09-26.
 - Browser History has not moved since 2025-11-13.
-- The `orphan` tag now has 7 cards. They are the method notes already captured on 2026-11-08 (whiteboard as a desk, PDF parsing, picking hard material). Tagging is organization, not new study.
-- The Backend Engineer parent board lists 22 older OS notes. The 2026-11-08 snapshot said that parent was empty. Their edit times stop in September 2026. Membership correction, not a new OS course.
+- The `orphan` tag has 0 cards. It had 7 on 2026-11-18. Organization, not a new claim.
+- A new pstack versus Grill Me board exists, but all five notes are trashed and could not be read. Do not invent that comparison.
+- Life did not change. The allocation draft stands.
 
 ## What a later sync should watch
 
-- DDIA notes past chapter 1. Database Internals, Brewer's paper, and GFS are PDFs only.
-- Whether the local-first brief turns into reading notes. Until it does, do not compile CRDT proofs from the PDF titles.
-- Course notes past Lesson 3. Primary-backup, CRAQ, and distributed transactions are videos only.
-- A real change in the Terraform or VPC notes that contradicts [[aws-vpc-subnet-design]] or [[terraform-infrastructure-as-code]]. This pass did not find one.
-- Whether the two-line AI lecture stubs grow into claims. Until they do, do not add an AI-pretraining page from them.
+- GFS notes past Master and Chunkservers. Do not fill master state or the read path from the paper title.
+- AI researcher notes past Neurons, Layers, Weights. Matrix form, loss, and gradient descent are planned, not written.
+- Whether the China-Taiwan cards get source checks. Until they do, keep the "not verified line by line" limit.
+- DDIA Lesson 2 artifact cards. Database Internals and Brewer's paper are still PDFs only.
+- Whether the local-first brief turns into reading notes.
+- A real change in the Terraform or VPC notes. This pass did not find one.
 
 ## References
 
 - [[2026-11-08-heptabase-knowledge-graph]]
 - [[2026-11-18-heptabase-knowledge-graph]]
+- [[2026-11-29-heptabase-knowledge-graph]]
 - [[distributed-systems-course]]
 - [[data-intensive-applications]]
+- [[llm-as-next-token-predictor]]
+- [[china-taiwan-timeline]]
 - [[local-first-software]]
-- [[grpc-service-contracts]]
 - [[post-hire-allocation]]
