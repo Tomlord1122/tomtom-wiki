@@ -1,10 +1,11 @@
 ---
 title: Data-intensive applications
 tags: [concept, ddia, data-systems]
-updated: 2026-11-29
+updated: 2026-12-13
 sources:
   - raw/2026-11-18-heptabase-knowledge-graph.md
   - raw/2026-11-29-heptabase-knowledge-graph.md
+  - raw/2026-12-13-heptabase-knowledge-graph.md
 ---
 
 # Data-intensive applications
@@ -65,9 +66,58 @@ Scaling is then a choice of which resource you add, and whether the architecture
 
 Reliability and scalability are not enough if the next engineer cannot change the system. The notes name operability, simplicity, and evolvability. This wiki does not yet have a separate page for that. It is still one chapter, not a durable concept of its own.
 
+## Storage is three interfaces, not three kinds of hardware
+
+Eight notes landed on Course Material on 2026-12-10. They sit under this track. They are a design-review map, not a vendor comparison and not DDIA chapter 2.
+
+An application does not talk to a disk. It talks to an interface. The same drives can sit under a block volume, a file share, or an object bucket. The interface decides the API, the consistency story, and who may write at the same time.
+
+| API | Client sees | Who structures the bytes | Strong fit | Weak fit |
+| --- | --- | --- | --- | --- |
+| Block | A disk of sectors | The client (filesystem or database) | Database, VM disk, one writer | Two hosts writing one ext4 volume |
+| File | Paths, permissions, locks | The file server | Home directories, a shared build cache | Billions of tiny files |
+| Object | A key, a blob, metadata | The application | Backup, logs, images, model weights | POSIX rename, partial overwrite, file locks |
+
+"Object is newer, so it replaces file and block" is the wrong idea the notes reject. A database still wants a block device or a local filesystem. A shared home directory still wants NFS or SMB. Object wins when the application can live with a key and a whole-object write.
+
+Kubernetes does not add a fourth family. A PersistentVolume is a request for block or file. Object storage stays an HTTP API, not an access mode.
+
+| Mode | Limit | Common confusion |
+| --- | --- | --- |
+| `ReadWriteOnce` | Read-write mount by one **node** | "Only one pod" |
+| `ReadOnlyMany` | Read-only mount by many nodes | A way to share writes |
+| `ReadWriteMany` | Read-write mount by many nodes | Proof the filesystem is safe |
+| `ReadWriteOncePod` | Read-write mount by one **pod** | The same thing as RWO |
+
+Two pods on the same node can both mount an RWO ext4 volume. Kubernetes allows that. It is not safe. The access mode does not add cluster locking. RWX on an iSCSI LUN does not create a cluster filesystem. Check the CSI driver, not the YAML word. There is no access mode called S3. A mount helper such as s3fs hides latency, missing locks, and whole-object writes. Do not put a database on it.
+
+A block volume is an address space of sectors. The filesystem is a client choice. A snapshot is a snapshot of sectors, not of files, so a crash-consistent snapshot can still need journal replay. Thin provisioning reports a large size and allocates later. When the thin pool fills, writes pause or error. A paused database looks like a network incident until someone checks the pool.
+
+RAID protects a shelf of disks. Erasure coding protects a cluster. Neither replaces a backup, because neither saves a bad delete.
+
+| Level | Survives | Cost the notes emphasize |
+| --- | --- | --- |
+| RAID 0 | Nothing | Scratch only |
+| RAID 1 | All but one copy | About half the capacity |
+| RAID 5 | One disk | Rebuild reads every remaining disk. Weak default for large disks |
+| RAID 6 | Two disks | The usual parity RAID |
+| RAID 10 | Depends which disks die | Rebuild copies one mirror. Databases often prefer this |
+
+Erasure coding splits an object into K data chunks and M coding chunks. Any K of the K+M chunks rebuild it. Ceph's default profile in the notes is `k=2, m=2`: 1 TB of user data uses about 2 TB, and the pool can lose two OSDs. A three-copy pool uses 3 TB for the same survival. The saved space moves the cost to CPU, network, and recovery IO. If the failure domain is the host, K+M chunks must land on K+M hosts. "We use erasure coding, so we do not need RAID" can still hide RAID inside a node. Ask whether the failure is a drive, a node, or a rack.
+
+Ceph is one RADOS cluster with three client faces. RBD is a block image. CephFS is a POSIX filesystem and needs a metadata server. RGW speaks S3 or Swift. One S3 object is not one RADOS object. "We have Ceph" does not say which face or which protection profile. A backup cluster that only runs RGW is not shared PVC storage. Recovery is not free: a node that is "only for backup" still needs CPU, RAM, and network for backfill.
+
+SDS is a packaging choice, not a protocol. The software runs on hardware you can replace. The cost moves from the array quote to design, upgrades, and the people who keep placement and recovery healthy. NetApp ONTAP is the appliance end of file storage: a namespace, snapshots, replication, and a support contract. VAST's DASE separates media from the CPUs that serve clients. That argues against the old controller pair. Similarity reduction is a vendor data-reduction claim. Do not size from a slide ratio.
+
+NVMe is the protocol. SLC, TLC, and QLC are how many bits share one NAND cell. A QLC drive behind NVMe can still be the wrong drive for a database log. More charge levels mean fewer program/erase cycles and a lower DWPD. A short benchmark hits the SLC cache. Size a log volume with the sustained write number, not the 30-second burst. RAID and erasure coding do not make a QLC cell accept more writes.
+
+The company framing in the notes is a design-review prompt: file and block are already in use, and a Ceph cluster is kept for backup in maintenance mode. That is the note's scenario, not a new fact about TSMC infrastructure. Do not copy it into [[post-hire-allocation]].
+
+No contradiction with the DDIA chapter 1 notes above. Those notes say a data system is storage tools plus glue. These notes name the three interfaces and the failure domains. They do not replace the fault-versus-failure wording, the fan-out example, or the percentile rule.
+
 ## What is not studied yet
 
-Data Systems Deep Dive Lesson 2, Maintainability and DBMS Design, still has a plan and no note cards as of 2026-11-29. Do not treat the lesson title as a finished reading of row versus column storage.
+Data Systems Deep Dive Lesson 2, Maintainability and DBMS Design, still has a plan and no note cards as of 2026-12-13. The storage notes do not cover row versus column storage. Do not treat the lesson title as a finished reading of that split.
 
 The 2026-11-18 change list grouped Design Goals and Assumptions with these DDIA notes. That label was wrong. The stored text, and the live card, are the GFS lesson on [[distributed-systems-course]]. Reliability and Faults, Describing Load, and Performance and Scaling were not edited after 2026-11-18 and were not re-read. Their DDIA claims on this page still come from the 2026-11-18 snapshot.
 
@@ -84,3 +134,4 @@ The Course Material board still holds Database Internals, Brewer's CAP paper, an
 
 - [[2026-11-18-heptabase-knowledge-graph]] — Data-Intensive Applications, Reliability and Faults, Describing Load, Performance and Scaling, and the data-systems Course Roadmap. Design Goals and Assumptions is stored there too, but it is the GFS note, not a DDIA note.
 - [[2026-11-29-heptabase-knowledge-graph]] — Confirms Lesson 2 still has no artifact cards. No new DDIA note text.
+- [[2026-12-13-heptabase-knowledge-graph]] — Eight Course Material notes: block, file, and object; Kubernetes access modes; block volumes; RAID and erasure coding; Ceph's three faces; appliance versus SDS; NVMe versus NAND.

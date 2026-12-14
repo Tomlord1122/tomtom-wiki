@@ -2,6 +2,22 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-12-13] ingest | Heptabase knowledge graph
+
+CLI 1.119.3, inside the skill range. Read-only on Heptabase. Wiki was 3.5M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
+
+Live library: 894 cards (451 notes, 295 journals, 57 PDFs, 51 videos, 40 highlights) and 17 whiteboards. Prior snapshot: 857 cards and 18 boards. Wrote [[2026-12-13-heptabase-knowledge-graph]] with topology plus note text that is new since 2026-11-29. Course Roadmap restates the frontend board, so its body was not copied.
+
+Extended [[data-intensive-applications]] with the eight storage notes. Added [[browser-frontend-pipeline]]. Updated [[heptabase-learning-focus]]. GFS, the AI researcher course, and the China-Taiwan timeline did not gain notes.
+
+The old Browser Histroy name is the same board id as web frontend (browser domain). Work and the trashed pstack board left the whiteboard list. Their cards were not in the edited set, so that is not a studied retraction. The `orphan` tag now has 1 unread card.
+
+No contradiction with the DDIA chapter 1 claims. The storage notes name the interfaces those claims called storage tools. The company Ceph scenario in the notes is a design-review prompt, not a new fact about TSMC.
+
+## [2026-08-14] ingest | check-repo-invariants.mjs
+
+Read `scripts/check-repo-invariants.mjs` (139 lines). Captured [[2026-08-14-check-repo-invariants]]. Did not edit [[2026-07-16-cometline-agents.md]]. Indexed that snapshot as stale on the no-root-`go.work` rule: the live script fails if `go.work` exists at the repo root, and also checks generated headers, IPC channel literals, StreamEvent kind coverage, and hardcoded `through NNNN` migration ceilings. The script file does not name `make check` or CI.
+
 ## [2026-11-29] ingest | Heptabase knowledge graph
 
 CLI 0.13.0, inside the skill range. Read-only on Heptabase. Wiki was 2.8M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.

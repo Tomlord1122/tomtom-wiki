@@ -55,7 +55,12 @@ See [[cometline-architecture]] for the full three-layer design.
 
 See [[cometline-current-platform-state]]. As of merge `3206abcb` (2026-10-08, PR 194 merged to `main`), the August controls, protocol routing, live workspace tree, and session lifecycle are still in place. Wiki compile and skill review share one hidden child, one at a time. Wiki review waits for ten user turns; skill review waits for ten tool-calling iterations. `query-wiki` stays read-only, and the weekly self-improvement skill curator is unchanged.
 
+## Repo invariants
+
+As of the 2026-08-14 read of `scripts/check-repo-invariants.mjs`, five rules that used to live as AGENTS.md prose fail the process when they drift: no root `go.work`, generated-file headers, no hardcoded Electron IPC channel literals, every parsed StreamEvent kind referenced by the chat reducer, layout, or session runtime handler, and no markdown `through NNNN` migration ceiling. See [[2026-08-14-check-repo-invariants]]. The script does not name the caller.
+
 ## References
 
 - [[2026-07-16-cometline-agents.md]]
 - [[2026-08-03-cometline-current-repo-update.md]]
+- [[2026-08-14-check-repo-invariants]]
