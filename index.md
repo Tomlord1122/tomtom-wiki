@@ -2,7 +2,7 @@
 
 Catalog of all wiki pages. Updated on every ingest.
 
-Last reviewed: 2026-12-13. Heptabase sync added a browser-frontend course and a storage-interface map. GFS, the AI researcher course, and the China-Taiwan timeline did not gain new notes. Wiki `Cmd+F` is in-file CodeMirror search; search-panel button labels are flex-centered. `Cmd+Shift+F` still searches only the workspace.
+Last reviewed: 2026-12-17. Heptabase sync deepened the DDIA chapter 1 page from three rewritten notes. No new concept page. The browser course, the storage map, GFS, the AI researcher course, and the China-Taiwan timeline did not gain notes. Wiki `Cmd+F` is in-file CodeMirror search; search-panel button labels are flex-centered. `Cmd+Shift+F` still searches only the workspace. The desktop shell hides the titlebar todo rail below 720px; a screenshot before the dev server starts is the old renderer.
 
 ## Entities
 
@@ -22,7 +22,7 @@ Last reviewed: 2026-12-13. Heptabase sync added a browser-frontend course and a 
 - [[http2-multiplexing]] — HTTP/1.1 bottlenecks and HTTP/2 binary framing, multiplexing, and HPACK.
 - [[grpc-service-contracts]] — gRPC versus REST on transport, `.proto` contracts, and streaming. L4 balancers stick a long-lived HTTP/2 connection to one pod; L7 splits streams.
 - [[distributed-systems-course]] — MIT 6.824-style course: why distribute, replication's consistency tax, CAP as C-versus-A under partition, RPC timeout ambiguity, Go lab concurrency, Lesson 3 delivery names, and GFS Lesson 4 through master and chunkservers.
-- [[data-intensive-applications]] — DDIA chapter 1, plus a 2026-12-10 storage map: block, file, and object; Kubernetes access modes; RAID versus erasure coding; Ceph's three faces; NVMe versus NAND. Lesson 2 is still a plan.
+- [[data-intensive-applications]] — DDIA chapter 1, deepened 2026-12-17: engine waits, a worked cascade, and a Database Internals map that is not a finished reading. Plus a 2026-12-10 storage map: block, file, and object; Kubernetes access modes; RAID versus erasure coding; Ceph's three faces; NVMe versus NAND. Lesson 2 is still a plan.
 - [[browser-frontend-pipeline]] — Browser course from response bytes to pixels: HTML contract, DOM, CSS used values, style/layout/paint/composite, one frame, measurement, then Svelte and SvelteKit on that machine. Not a Cometline product note.
 - [[llm-as-next-token-predictor]] — AI researcher Lesson 1: next-token probabilities, sampling, cross-entropy pretraining, and fluency versus truth. Lesson 2 has only the neuron picture.
 - [[china-taiwan-timeline]] — Ten periods, three rows, 1840 to about 2024. Notes say they were not checked source by source.
@@ -92,7 +92,7 @@ Last reviewed: 2026-12-13. Heptabase sync added a browser-frontend course and a 
 
 ## Syntheses
 
-- [[heptabase-learning-focus]] — Where Heptabase study actually is as of 2026-12-13: a browser-frontend course and a storage-interface map. GFS, the AI researcher course, and the China-Taiwan timeline did not move. Terraform is quiet.
+- [[heptabase-learning-focus]] — Where Heptabase study actually is as of 2026-12-17: three DDIA chapter 1 notes deepened. The browser course and the storage map did not move. GFS, the AI researcher course, and the China-Taiwan timeline did not move. Terraform is quiet.
 - [[cometline-current-platform-state]] — Current platform snapshot: one turn-review child at a time. Wiki review uses ten user turns; skill review uses ten tool-calling iterations. Query-wiki and the weekly skill curator remain.
 
 - [[2026-ai-engineering-systems]] — Cross-topic synthesis: AI capability depends on the surrounding system.
@@ -103,6 +103,7 @@ Last reviewed: 2026-12-13. Heptabase sync added a browser-frontend course and a 
 
 - [[2026-08-14-tsmc-espp-15-match]] — 2022-05-10 Liberty Times: employee purchase ceiling 20% or 15% of monthly salary, employee 85%, company 15%.
 - [[2026-08-14-tsmc-salary-job-grade]] — 2025-06-30 second-hand grade-31 ranges and the half-delayed quarterly bonus. Not a company schedule. Fetch truncated.
+- [[2026-12-17-heptabase-knowledge-graph]] — Delta snapshot: 875 cards, 17 boards, plus text only for the three DDIA notes rewritten since 2026-12-13. No full dump of notes already captured.
 - [[2026-12-13-heptabase-knowledge-graph]] — Delta snapshot: 894 cards, 17 boards, plus text only for notes new or changed since 2026-11-29. Course Roadmap was not copied; it restates the frontend board.
 - [[2026-11-29-heptabase-knowledge-graph]] — Delta snapshot: 857 cards, 18 boards, plus text only for notes new since 2026-11-18.
 - [[2026-11-18-heptabase-knowledge-graph]] — Delta snapshot: 752 cards, same 16 boards, plus text only for notes new since 2026-11-08. The change list mislabels the GFS Design Goals card as DDIA. The stored text is GFS.

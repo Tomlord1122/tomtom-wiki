@@ -1,11 +1,12 @@
 ---
 title: Data-intensive applications
 tags: [concept, ddia, data-systems]
-updated: 2026-12-13
+updated: 2026-12-17
 sources:
   - raw/2026-11-18-heptabase-knowledge-graph.md
   - raw/2026-11-29-heptabase-knowledge-graph.md
   - raw/2026-12-13-heptabase-knowledge-graph.md
+  - raw/2026-12-17-heptabase-knowledge-graph.md
 ---
 
 # Data-intensive applications
@@ -17,6 +18,8 @@ This is not a second copy of [[system-design-interview]]. The interview page is 
 ## Compute-bound versus data-bound
 
 A compute-bound job waits on CPU. A data-bound job waits on disk, network, or memory bandwidth. The CPU can sit in `iowait` while the arithmetic units are idle. Adding cores does not fix that. The notes use this split to explain why a data system is a composition of storage tools, not a faster loop.
+
+The 2026-12-17 rewrite names where inside the engine that wait shows up. A storage engine picks the on-disk layout: a B-tree updates in place and pays random I/O, an LSM-tree appends and pays compaction plus multi-file reads. A memory hierarchy is the buffer pool. A miss is a disk read, and a garbage-collection pause is a memory-bandwidth stall, not a math stall. An execution layer is the planner, the lock manager, and the connection pool. A long scan can pin an index page and stall checkouts that never touch that query. Tom's gloss: you only know the bottleneck after you know the mechanism. That does not change the three waits. It says which layer to look at first.
 
 ## Five blocks, then the glue
 
@@ -30,6 +33,8 @@ One database cannot be the record, the cache, the search index, and the queue. A
 
 The proposed fix in the notes is change data capture: one write to the database, then an asynchronous tail that updates the cache, the index, and the queue. That is the same shape as the transactional outbox on [[system-design-interview]]. The interview page says it for payments. These notes say it for any composite data system. No contradiction.
 
+The 2026-12-17 note works one case and does not add a fourth hazard. An order service at 3,000 operations per second keeps search, reporting, and checkout on one PostgreSQL. `LIKE '%keyword%'` fills the disk, a reporting query locks index pages, and the pool returns HTTP 503. A synchronous write to PostgreSQL, Redis, and Elasticsearch is the rejected design. The accepted path is one transactional write, a WAL tail (the note names Debezium), Kafka, then a Redis worker and an Elasticsearch worker. Tom marked that path as the fix. It matches the paragraph above. Do not open a second outbox page.
+
 ## Reliability is containing faults
 
 A fault is one component leaving its spec. A failure is the system stopping the service the user was promised. Reliability is keeping faults from becoming failures, not promising that nothing ever breaks.
@@ -41,6 +46,10 @@ The notes split the usual sources:
 - Human error is the common outage cause. The defenses named are smaller interfaces, a sandbox, progressive delivery with rollback, and telemetry.
 
 Chaos engineering, in the notes, is a way to check that a fault stays a fault. It is not a claim that every fault can be survived. The threat model is the boundary.
+
+The 2026-12-17 rewrite keeps that split and adds the path from one fault to a failure. Ten nodes, 100 req/s each, 800 req/s offered. One node dies on a leaked file descriptor. Nine nodes take about 89 req/s. A queue and a GC pause fail the next health check. Eight nodes sit on the limit, clients retry, and the note's diagram shows 1,600 req/s onto those eight nodes. The pool dies. Another copy of the same binary would not have stopped that. The defenses that are not redundancy: an explicit timeout on every remote call, a circuit breaker that fails fast, backpressure (a smaller TCP window, HTTP 429, or a dropped queue item), and crash-only workers whose state is not left half-written. Tom marked the crash-only line.
+
+Chaos Monkey is the note's name for raising the fault rate on purpose. Error-handling paths almost never run, so they rot. Killing instances on a Tuesday makes a bad failover a weekday fix. That agrees with the line above. It still does not say every fault can be survived.
 
 [[system-design-interview]] already treats availability as redundancy and no single point of failure. It does not use the fault-versus-failure wording. The DDIA wording is sharper and does not replace the interview funnel.
 
@@ -64,7 +73,13 @@ Scaling is then a choice of which resource you add, and whether the architecture
 
 ## Maintainability is the third pillar
 
-Reliability and scalability are not enough if the next engineer cannot change the system. The notes name operability, simplicity, and evolvability. This wiki does not yet have a separate page for that. It is still one chapter, not a durable concept of its own.
+Reliability and scalability are not enough if the next engineer cannot change the system. The notes name operability, simplicity, and evolvability. The 2026-12-17 rewrite names telemetry as logs plus distributed tracing, so a violated assumption is visible before a cascade. That is a sharper word for operability, not a fourth pillar. This wiki does not yet have a separate page for maintainability. It is still one chapter, not a durable concept of its own.
+
+## Internals are a map, not a finished reading
+
+The course roadmap was rewritten the same day. Its claim is that a design defense needs the mechanism, not the product name. "Cassandra is good for big data" hides an LSM append, compaction I/O, and multi-file reads. "PostgreSQL is reliable" hides B-tree indexes, heap pages, a WAL, and MVCC. Redis is fast because it is in memory and single-threaded. The note prices RAM at about 10 to 20 times SSD per gigabyte, and it treats cache invalidation without two-phase commit as a race. Cache-aside plus a bounded TTL is for a few seconds of staleness. Read replicas with monotonic reads are the note's alternative when freshness is mandatory.
+
+The same note draws DDIA's three parts (one node, a cluster, then derived data) and parks three Database Internals zooms under them: a slotted page inside a B-tree page, the RUM conjecture under an LSM flush, and ARIES (analysis, redo, undo) under Steal/No-Force. Those names are the study map. There is no slotted-page card, no RUM card, and no ARIES card. Do not treat the names as a reading of Database Internals, and do not open a page for them yet.
 
 ## Storage is three interfaces, not three kinds of hardware
 
@@ -117,9 +132,9 @@ No contradiction with the DDIA chapter 1 notes above. Those notes say a data sys
 
 ## What is not studied yet
 
-Data Systems Deep Dive Lesson 2, Maintainability and DBMS Design, still has a plan and no note cards as of 2026-12-13. The storage notes do not cover row versus column storage. Do not treat the lesson title as a finished reading of that split.
+Data Systems Deep Dive Lesson 2, Maintainability and DBMS Design, still has a plan and no note cards as of 2026-12-17. The storage notes do not cover row versus column storage. The roadmap names slotted pages, the RUM conjecture, and ARIES. Those are a map, not lesson artifacts. Do not treat the lesson title as a finished reading of that split.
 
-The 2026-11-18 change list grouped Design Goals and Assumptions with these DDIA notes. That label was wrong. The stored text, and the live card, are the GFS lesson on [[distributed-systems-course]]. Reliability and Faults, Describing Load, and Performance and Scaling were not edited after 2026-11-18 and were not re-read. Their DDIA claims on this page still come from the 2026-11-18 snapshot.
+The 2026-11-18 change list grouped Design Goals and Assumptions with these DDIA notes. That label was wrong. The stored text, and the live card, are the GFS lesson on [[distributed-systems-course]]. Reliability and Faults and the Data-Intensive Applications note were rewritten on 2026-12-17 and re-read. Describing Load and Performance and Scaling were not edited after 2026-11-18 and were not re-read. Their claims on this page still come from the 2026-11-18 snapshot.
 
 The Course Material board still holds Database Internals, Brewer's CAP paper, and the Google File System paper. GFS now has study notes, but they belong to the distributed-systems course, not to this chapter. A local-first elective is designed on [[local-first-software]] and is not this track.
 
@@ -135,3 +150,4 @@ The Course Material board still holds Database Internals, Brewer's CAP paper, an
 - [[2026-11-18-heptabase-knowledge-graph]] — Data-Intensive Applications, Reliability and Faults, Describing Load, Performance and Scaling, and the data-systems Course Roadmap. Design Goals and Assumptions is stored there too, but it is the GFS note, not a DDIA note.
 - [[2026-11-29-heptabase-knowledge-graph]] — Confirms Lesson 2 still has no artifact cards. No new DDIA note text.
 - [[2026-12-13-heptabase-knowledge-graph]] — Eight Course Material notes: block, file, and object; Kubernetes access modes; block volumes; RAID and erasure coding; Ceph's three faces; appliance versus SDS; NVMe versus NAND.
+- [[2026-12-17-heptabase-knowledge-graph]] — Three rewritten unplaced notes: engine anatomy and a CDC order-service case, a worked cascade with non-redundancy defenses, and a Database Internals study map (slotted pages, RUM, ARIES) that is not yet a reading.

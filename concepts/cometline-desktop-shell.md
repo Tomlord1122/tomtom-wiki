@@ -90,6 +90,10 @@ ChatThread.svelte          — thin orchestrator + {#each} dispatch
 | Recoverable | Send failed, session load failed | `ErrorBanner` inline |
 | Inline | Field validation | Adjacent to control |
 
+## Narrow titlebar
+
+The titlebar hides the whole todo rail when its measured `clientWidth` is greater than 0 and less than 720px (`ShellTitlebar.svelte`, class `hide-todo`). The session title stays. A screenshot taken before the Vite dev server is running still shows the previous renderer, so a missing hide is not evidence the threshold failed.
+
 ## Styling
 
 - CSS custom properties (`var(--*)`) tokens in `app.css`

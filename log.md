@@ -2,6 +2,16 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-12-17] ingest | Heptabase knowledge graph
+
+CLI 1.119.3, inside the skill range. Read-only on Heptabase. Wiki was 3.8M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
+
+Live library: 875 cards (432 notes, 295 journals, 57 PDFs, 51 videos, 40 highlights) and 17 whiteboards. Prior snapshot: 894 cards and the same 17 boards. Notes dropped by 19. Those notes were not in the edited set, so the drop is not a studied retraction. The `orphan` tag listed 0 cards. The prior snapshot said 1 unread card. That card was not re-read.
+
+Wrote [[2026-12-17-heptabase-knowledge-graph]] with topology plus the three notes rewritten on 2026-12-17. No other note text was copied.
+
+Extended [[data-intensive-applications]] in place. No new concept page. The new claims are engine-layer waits, a worked cascade with non-redundancy defenses, and a Database Internals study map (slotted pages, RUM, ARIES) that is not a finished reading. CDC and fault-versus-failure were already on that page. No contradiction. Updated [[heptabase-learning-focus]]. GFS, the AI researcher course, the China-Taiwan timeline, the browser course, and the storage notes did not gain cards. Lesson 2 still has no artifact cards.
+
 ## [2026-12-13] ingest | Heptabase knowledge graph
 
 CLI 1.119.3, inside the skill range. Read-only on Heptabase. Wiki was 3.5M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
