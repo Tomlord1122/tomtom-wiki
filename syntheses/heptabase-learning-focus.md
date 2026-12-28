@@ -1,21 +1,22 @@
 # Heptabase learning focus
 
-Where study actually moved, as of the 2026-12-17 graph snapshot. Heptabase stays the visual source. This page is the short map so a later chat does not treat every old board as current work.
+Where study actually moved, as of the 2026-12-27 graph snapshot. Heptabase stays the visual source. This page is the short map so a later chat does not treat every old board as current work.
 
 ## Current understanding
 
-Present focus moved back onto the DDIA chapter 1 notes. Three unplaced cards were rewritten on 2026-12-17. They deepen [[data-intensive-applications]]. They do not open a new page. The browser-frontend course and the storage-interface map did not gain notes. GFS, the AI researcher course, and the China-Taiwan timeline did not gain notes. Terraform is still quiet. The local-first elective is still a design, not a reading.
+Present focus has two layers. The DDIA chapter 1 notes were edited again, but only Course Roadmap added claims, and those claims are still a syllabus on [[data-intensive-applications]]. Beside that, four new boards landed on 2026-12-22 as an AI Tutor source catalog: nutrition, cooking, fitness, and drawing. That catalog is a reading path, not a finished study. It is on [[ai-tutor-source-catalog]]. The browser course, GFS, the AI researcher course, and the China-Taiwan timeline did not gain notes. Terraform is still quiet. The local-first elective is still a design, not a reading.
 
 ## Current focus
 
-1. **DDIA chapter 1, deepened, not a new course.** Three unplaced notes rewritten on 2026-12-17: Course Roadmap, Data-Intensive Applications, and Reliability and Faults. Compiled onto [[data-intensive-applications]]. The new claims are where a wait sits inside the engine, a worked cascade with defenses that are not another copy, and a Database Internals map (slotted pages, RUM, ARIES) that is not a finished reading. CDC and fault-versus-failure were already on that page. No contradiction. Lesson 2 still has no artifact cards.
-2. **Browser frontend, unchanged since 2026-12-07.** The old Browser Histroy board was renamed to web frontend (browser domain) and filled on 2026-12-07. A parent board, Build Professional Frontend Taste, only points at it. Compiled on [[browser-frontend-pipeline]]. The course starts after HTTP bytes arrive and walks nine columns to SvelteKit and a measurement workflow. It is not a Cometline product note.
-3. **Storage interfaces, unchanged since 2026-12-10.** Eight notes on Course Material. Compiled onto [[data-intensive-applications]], not a new page. Block, file, and object are three APIs. Kubernetes access modes, RAID versus erasure coding, Ceph's three faces, appliance versus SDS, and NVMe versus NAND are the review questions.
-4. **GFS, Lesson 4, unchanged since 2026-11-29.** Master and Chunkservers is still the latest note on [[distributed-systems-course]]. Master state and the read path are not started.
-5. **AI researcher, unchanged.** Lesson 1 is on [[llm-as-next-token-predictor]]. Lesson 2 still has only Neurons, Layers, Weights. Later steps are a plan.
-6. **China and Taiwan, unchanged.** [[china-taiwan-timeline]]. The guide still says the cards were not checked source by source.
-7. **Local-first elective, still designed only.** [[local-first-software]]. No new note.
-8. **Terraform, VPC, Helm, and go-backend did not move.** No contradicting note.
+1. **DDIA chapter 1, syllabus only this pass.** Course Roadmap, Data-Intensive Applications, and Reliability and Faults were edited again after 2026-12-17. Only Course Roadmap added text: Part II and Part III chapter blurbs (replication lag, partitioning hot spots, isolation anomalies, partial failure, consensus names, batch versus stream). Compiled onto [[data-intensive-applications]]. The other two notes match the 2026-12-17 snapshot. No contradiction. Lesson 2 still has no artifact cards. Do not open a Raft page or an SSI page from the blurbs.
+2. **AI Tutor source catalog, new, not studied.** Four boards created 2026-12-22 under AI Tutor｜學習素材: nutrition, cooking, fitness, and drawing. Each has a path card, one card per source, and full PDFs only for public-domain books, official documents, and open-access stands. Copyrighted books stay as summary cards. Compiled on [[ai-tutor-source-catalog]]. These are not claims that the books were read. An unnamed board created 2026-12-25 holds the same overview card. It is not a fifth subject.
+3. **Browser frontend, text unchanged.** The old Browser Histroy board was renamed to web frontend (browser domain) and filled on 2026-12-07. A parent board, Build Professional Frontend Taste, only points at it. Compiled on [[browser-frontend-pipeline]]. The course starts after HTTP bytes arrive and walks nine columns to SvelteKit and a measurement workflow. It is not a Cometline product note.
+4. **Storage interfaces, unchanged since 2026-12-10.** Eight notes on Course Material. Compiled onto [[data-intensive-applications]], not a new page. Block, file, and object are three APIs. Kubernetes access modes, RAID versus erasure coding, Ceph's three faces, appliance versus SDS, and NVMe versus NAND are the review questions.
+5. **GFS, Lesson 4, unchanged since 2026-11-29.** Master and Chunkservers is still the latest note on [[distributed-systems-course]]. Master state and the read path are not started.
+6. **AI researcher, unchanged.** Lesson 1 is on [[llm-as-next-token-predictor]]. Lesson 2 still has only Neurons, Layers, Weights. Later steps are a plan.
+7. **China and Taiwan, unchanged.** [[china-taiwan-timeline]]. The guide still says the cards were not checked source by source.
+8. **Local-first elective, still designed only.** [[local-first-software]]. No new note.
+9. **Terraform, VPC, Helm, and go-backend did not move.** No contradicting note. From bytes to tokens was edited on 2026-12-21. Its visible text matches the 2026-12-13 snapshot, so [[browser-frontend-pipeline]] was not rewritten.
 
 ## How Tom wants to learn
 
@@ -45,6 +46,7 @@ A Life-board draft, [[post-hire-allocation]], says how to split new pay after st
 - Whether the China-Taiwan cards get source checks. Until they do, keep the "not verified line by line" limit.
 - Whether the local-first brief turns into reading notes.
 - A real change in the Terraform or VPC notes. This pass did not find one.
+- Whether an AI Tutor board grows a study note, not only a source card. Until then, [[ai-tutor-source-catalog]] stays a path. Do not treat a book title as a finished reading. The American diet guide is a comparison, not a replacement for the Taiwan portions.
 
 ## References
 
@@ -53,6 +55,8 @@ A Life-board draft, [[post-hire-allocation]], says how to split new pay after st
 - [[2026-11-29-heptabase-knowledge-graph]]
 - [[2026-12-13-heptabase-knowledge-graph]]
 - [[2026-12-17-heptabase-knowledge-graph]]
+- [[2026-12-27-heptabase-knowledge-graph]]
+- [[ai-tutor-source-catalog]]
 - [[browser-frontend-pipeline]]
 - [[distributed-systems-course]]
 - [[data-intensive-applications]]

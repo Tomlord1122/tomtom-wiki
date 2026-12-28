@@ -10,7 +10,7 @@ Cometline lets users run a local desktop AI assistant with persistent workspace-
 
 - **Local-first**: Everything runs on the user's machine. SQLite persistence, no cloud dependency.
 - **Workspace-scoped**: Chat history, sessions, tools, and memories are isolated per project directory.
-- **Multi-persona**: Switch between companion personalities (Minako, Souma) with distinct avatars, tone, and system prompts.
+- **Multi-persona**: Today, one desktop `app.personaId` picks one SOUL for the whole runtime. Sessions, jobs, and schedules have no persona. A draft spec at `cometline/docs/specs/spaces.md` (not implemented; waiting for review) would stamp `persona_id` on sessions, jobs, schedules, relationship notes, and uploads so several personas stay present. Workspace folders, facts about the user, wiki, skills, MCP, and provider keys stay one store. No chat room and no Space service.
 - **Multi-provider**: Supports Anthropic, OpenAI, OpenAI-compatible APIs, ChatGPT Codex (subscription), xAI Grok, and Ollama for local/private use.
 - **Self-improving**: Can improve its own codebase using coding-harness delegation.
 

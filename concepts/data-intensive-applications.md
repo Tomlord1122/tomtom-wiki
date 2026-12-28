@@ -1,12 +1,13 @@
 ---
 title: Data-intensive applications
 tags: [concept, ddia, data-systems]
-updated: 2026-12-17
+updated: 2026-12-27
 sources:
   - raw/2026-11-18-heptabase-knowledge-graph.md
   - raw/2026-11-29-heptabase-knowledge-graph.md
   - raw/2026-12-13-heptabase-knowledge-graph.md
   - raw/2026-12-17-heptabase-knowledge-graph.md
+  - raw/2026-12-27-heptabase-knowledge-graph.md
 ---
 
 # Data-intensive applications
@@ -81,6 +82,8 @@ The course roadmap was rewritten the same day. Its claim is that a design defens
 
 The same note draws DDIA's three parts (one node, a cluster, then derived data) and parks three Database Internals zooms under them: a slotted page inside a B-tree page, the RUM conjecture under an LSM flush, and ARIES (analysis, redo, undo) under Steal/No-Force. Those names are the study map. There is no slotted-page card, no RUM card, and no ARIES card. Do not treat the names as a reading of Database Internals, and do not open a page for them yet.
 
+A later edit the same day filled the Part II and Part III blurbs. They are still a syllabus. Part II names the cluster problems: replication lag and read-your-writes (chapter 5), key-range hot spots versus hash partitioning (chapter 6), isolation from Read Committed to Serializable Snapshot Isolation, plus lost updates and write skew (chapter 7), partial failure with clock drift and garbage-collection pauses (chapter 8), and linearizability, two-phase commit, Paxos, and Raft (chapter 9). Part III names the derived-data split already used above: PostgreSQL as the record, Redis as the cache, Elasticsearch as search, Snowflake or BigQuery as analytics, then batch on bounded history (chapter 10) and streams on unbounded events (chapter 11). No chapter card exists for any of those. Do not compile a Raft page or an SSI page from this list. The same split is already the glue section above. No contradiction.
+
 ## Storage is three interfaces, not three kinds of hardware
 
 Eight notes landed on Course Material on 2026-12-10. They sit under this track. They are a design-review map, not a vendor comparison and not DDIA chapter 2.
@@ -151,3 +154,4 @@ The Course Material board still holds Database Internals, Brewer's CAP paper, an
 - [[2026-11-29-heptabase-knowledge-graph]] — Confirms Lesson 2 still has no artifact cards. No new DDIA note text.
 - [[2026-12-13-heptabase-knowledge-graph]] — Eight Course Material notes: block, file, and object; Kubernetes access modes; block volumes; RAID and erasure coding; Ceph's three faces; appliance versus SDS; NVMe versus NAND.
 - [[2026-12-17-heptabase-knowledge-graph]] — Three rewritten unplaced notes: engine anatomy and a CDC order-service case, a worked cascade with non-redundancy defenses, and a Database Internals study map (slotted pages, RUM, ARIES) that is not yet a reading.
+- [[2026-12-27-heptabase-knowledge-graph]] — Course Roadmap chapter blurbs for Part II and Part III. Still a syllabus. Reliability and Data-Intensive Applications were edited again, but their long sentences were already in the 2026-12-17 snapshot.

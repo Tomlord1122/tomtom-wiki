@@ -2,6 +2,20 @@
 
 Append-only timeline of ingests, queries, and lint passes.
 
+## [2026-12-27] ingest | Heptabase knowledge graph
+
+CLI 1.120.2, inside the skill range. Read-only on Heptabase. Wiki was 3.9M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
+
+Live library: 949 cards (484 notes, 296 journals, 78 PDFs, 51 videos, 40 highlights) and 23 whiteboards. Prior snapshot: 875 cards and 17 boards. The `orphan` tag still has 0 cards.
+
+Wrote [[2026-12-27-heptabase-knowledge-graph]] with topology plus the new AI Tutor path cards, source-card cores, and the Course Roadmap chapter blurbs. Reliability and Faults, Data-Intensive Applications, and From bytes to tokens were edited, but their long sentences already sat in an earlier snapshot, so their bodies were not copied again. The 21 new PDFs and the 2026-12-26 journal were not read.
+
+Extended [[data-intensive-applications]] in place with the Part II and Part III syllabus. No contradiction with the glue section. Added [[ai-tutor-source-catalog]] because the four boards are a new shelf, not a restatement of an existing page. Updated [[heptabase-learning-focus]]. GFS, the AI researcher course, and the China-Taiwan timeline did not gain cards. The browser note's text did not change.
+
+No contradiction. The US diet guide is stored as a comparison with the Taiwan guides, not as a replacement. Edwards's left-brain picture is stored with the card's own dispute note. Lagrange, Sandow, Sherman, and Beeton are historical texts, not current advice.
+
+Lint on the pages this run touched: frontmatter is valid, the new page is in the index, and every `[[link]]` from the new snapshot and the three revised pages resolves. Older index links to raw files that are not `.md` wiki pages were already there. They were not repaired. Wiki size after the run: 3.9M. No compaction.
+
 ## [2026-12-17] ingest | Heptabase knowledge graph
 
 CLI 1.119.3, inside the skill range. Read-only on Heptabase. Wiki was 3.8M before the run, under the 8GB compact line. No compaction. No older snapshot was edited. No Heptabase card was mutated.
